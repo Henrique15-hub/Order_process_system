@@ -20,7 +20,7 @@ class MerchandiseUpdateRequest extends FormRequest
                 'string',
             ],
 
-            'price' => [
+            'price_in_cents' => [
                 'nullable',
                 'numeric'
             ],

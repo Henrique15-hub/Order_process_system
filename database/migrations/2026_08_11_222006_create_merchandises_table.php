@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->string('public_id', 512)->unique();
             $table->string('name');
-            $table->decimal('price', 10, 2);
+            $table->unsignedInteger('price_in_cents');
             $table->unsignedInteger('stock_quantity');
             $table->timestamps();
         });

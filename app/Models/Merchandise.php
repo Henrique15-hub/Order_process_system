@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(["business_account_id", "name", "price", "stock_quantity", "public_id"])]
+#[Fillable(["name", "price_in_cents", "stock_quantity", "public_id"])]
 class Merchandise extends Model
 {
     use HasFactory;
@@ -20,7 +20,7 @@ class Merchandise extends Model
     {
         return [
             'name' => 'string',
-            'price' => 'float',
+            'price_in_cents' => 'integer',
             'stock_quantity' => 'integer',
         ];
     }

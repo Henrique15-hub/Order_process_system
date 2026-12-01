@@ -30,6 +30,7 @@ class OrderBuildUseCase
         return DB::transaction(function () use ($user) {
             $this->cartService->closeCart($user->cart);
 
+
             $order = $this->orderCreateUseCase->execute($user->cart);
 
             $this->paymentCreateUseCase->execute($order);

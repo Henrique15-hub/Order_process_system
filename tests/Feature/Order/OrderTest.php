@@ -57,7 +57,7 @@ class OrderTest extends TestCase
                     'id' => $merchandise->id,
                     'public_id' => $merchandise->public_id,
                     'name' => $merchandise->name,
-                    'price' => $merchandise->price,
+                    'price_in_cents' => $merchandise->price_in_cents,
                     'quantity' => 5
                 ]
             ]),
@@ -154,6 +154,7 @@ class OrderTest extends TestCase
             'quantity' => 5,
         ])->assertOk();
 
+
         $stripeClient = Mockery::mock(StripeClientInterface::class);
 
         $stripeClient->shouldReceive('createPaymentLink')
@@ -171,7 +172,7 @@ class OrderTest extends TestCase
                 );
 
                 $this->assertEquals(
-                    $merchandise->price,
+                    $merchandise->price_in_cents,
                     data_get($payloadData, 'line_items.0.price_data.unit_amount')
                 );
 
@@ -201,6 +202,7 @@ class OrderTest extends TestCase
             );
 
         $this->instance(StripeClientInterface::class, $stripeClient);
+
 
         $response = $this->postJson(route('order-store'));
 

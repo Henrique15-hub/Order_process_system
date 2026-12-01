@@ -66,7 +66,7 @@ class MerchandiseService
         return $this->merchandiseRepository->getMerchandise($publicId);
     }
 
-    public function subtractFromStock(array $items)
+    public function subtractFromStock(array $items): void
     {
         foreach ($items as $item) {
             $merchandise = $this->merchandiseRepository->getMerchandise(data_get($item, 'public_id'));
@@ -75,15 +75,9 @@ class MerchandiseService
                 throw new QuantityTooHighException("The quantity in stock is less than the quantity that user want to put in cart.");
             }
 
-            $merchandise->stock_quantity -= data_get($item, 'quantity');
+            $remainingQuantity = $merchandise->stock_quantity - data_get($item, 'quantity');
 
-            $merchandise->save();
+            $this->merchandiseRepository->update($merchandise, ['stock_quantity' => $remainingQuantity]);
         }
-    }
-
-    public function addToStock(Merchandise $merchandise, int $quantityToAdd)
-    {
-        $merchandise->stock_quantity += $quantityToAdd;
-        return $merchandise->save();
     }
 }

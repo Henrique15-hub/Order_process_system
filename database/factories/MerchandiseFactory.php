@@ -21,7 +21,7 @@ class MerchandiseFactory extends Factory
         return [
             'public_id' => 'merc_' . Str::ulid(),
             'name' => fake()->word(),
-            'price' => fake()->numberBetween(50, 1000),
+            'price_in_cents' => fake()->numberBetween(500, 5000),
             'stock_quantity' => fake()->numberBetween(1, 100),
         ];
     }

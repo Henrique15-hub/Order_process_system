@@ -20,10 +20,10 @@ class MerchandiseStoreRequest extends FormRequest
                 'string',
             ],
 
-            'price' => [
+            'price_in_cents' => [
                 'required',
                 'numeric',
-                'min:0.01',
+                'min:500',
             ],
 
             'stock_quantity' => [

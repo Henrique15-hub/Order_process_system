@@ -21,7 +21,7 @@ class MerchandiseTest extends TestCase
 
         $merchandise = [
             'name' => 'test1',
-            'price' => 30.0,
+            'price_in_cents' => 500,
             'stock_quantity' => 100
         ];
 
@@ -41,20 +41,20 @@ class MerchandiseTest extends TestCase
 
         $infosToUpdate = [
             'name' => 'test1',
-            'price' => 30.0,
+            'price_in_cents' => 500,
             'stock_quantity' => 100
         ];
 
         $this->assertDatabaseHas('merchandises', [
             'public_id' => $merchandise->public_id,
             'name' => $merchandise->name,
-            'price' => $merchandise->price,
+            'price_in_cents' => $merchandise->price_in_cents,
             'stock_quantity' => $merchandise->stock_quantity
         ]);
 
         $this->assertDatabaseMissing('merchandises', [
             'name' => data_get($infosToUpdate, 'name'),
-            'price' => data_get($infosToUpdate, 'price'),
+            'price_in_cents' => data_get($infosToUpdate, 'price_in_cents'),
             'stock_quantity' => data_get($infosToUpdate, 'stock_quantity'),
         ]);
 
@@ -63,7 +63,7 @@ class MerchandiseTest extends TestCase
         $this->postJson(route('merchandise-update'), [
             'public_id' => $merchandise->public_id,
             'name' => data_get($infosToUpdate, 'name'),
-            'price' => data_get($infosToUpdate, 'name'),
+            'price_in_cents' => data_get($infosToUpdate, 'name'),
             'stock_quantity' => data_get($infosToUpdate, 'stock_quantity'),
         ])
             ->assertForbidden()
@@ -72,13 +72,13 @@ class MerchandiseTest extends TestCase
         $this->assertDatabaseHas('merchandises', [
             'public_id' => $merchandise->public_id,
             'name' => $merchandise->name,
-            'price' => $merchandise->price,
+            'price_in_cents' => $merchandise->price_in_cents,
             'stock_quantity' => $merchandise->stock_quantity
         ]);
 
         $this->assertDatabaseMissing('merchandises', [
             'name' => data_get($infosToUpdate, 'name'),
-            'price' => data_get($infosToUpdate, 'price'),
+            'price_in_cents' => data_get($infosToUpdate, 'price_in_cents'),
             'stock_quantity' => data_get($infosToUpdate, 'stock_quantity'),
         ]);
 
@@ -94,7 +94,7 @@ class MerchandiseTest extends TestCase
         $this->assertDatabaseHas('merchandises', [
             'public_id' => $merchandise->public_id,
             'name' => $merchandise->name,
-            'price' => $merchandise->price,
+            'price_in_cents' => $merchandise->price_in_cents,
             'stock_quantity' => $merchandise->stock_quantity
         ]);
 
@@ -107,7 +107,7 @@ class MerchandiseTest extends TestCase
         $this->assertDatabaseHas('merchandises', [
             'public_id' => $merchandise->public_id,
             'name' => $merchandise->name,
-            'price' => $merchandise->price,
+            'price_in_cents' => $merchandise->price_in_cents,
             'stock_quantity' => $merchandise->stock_quantity
         ]);
 
@@ -119,7 +119,7 @@ class MerchandiseTest extends TestCase
 
         $merchandise = [
             'name' => 'test1',
-            'price' => 30.0,
+            'price_in_cents' => 500,
             'stock_quantity' => 100
         ];
         $this->actingAs($user, 'sanctum');
@@ -130,20 +130,20 @@ class MerchandiseTest extends TestCase
                 'message',
                 'data' => [
                     'name',
-                    'price',
+                    'price_in_cents',
                     'stock_quantity'
                 ],
             ]);
 
         $merchandiseDB = Merchandise::where('name', data_get($merchandise, 'name'))
-            ->where('price', data_get($merchandise, 'price'))
+            ->where('price_in_cents', data_get($merchandise, 'price_in_cents'))
             ->where('stock_quantity', data_get($merchandise, 'stock_quantity'))
             ->firstOrFail();
 
         $this->assertDatabaseHas('merchandises', [
             'public_id' => $merchandiseDB->public_id,
             'name' => data_get($merchandise, 'name'),
-            'price' => data_get($merchandise, 'price'),
+            'price_in_cents' => data_get($merchandise, 'price_in_cents'),
             'stock_quantity' => data_get($merchandise, 'stock_quantity'),
         ]);
     }
@@ -164,7 +164,7 @@ class MerchandiseTest extends TestCase
                 'data' => [
                     'public_id',
                     'name',
-                    'price',
+                    'price_in_cents',
                     'stock_quantity'
                 ]
             ])
@@ -181,20 +181,20 @@ class MerchandiseTest extends TestCase
 
         $infosToUpdate = [
             'name' => 'test1',
-            'price' => 30.0,
+            'price_in_cents' => 500,
             'stock_quantity' => 100
         ];
 
         $this->assertDatabaseHas('merchandises', [
             'public_id' => $merchandise->public_id,
             'name' => $merchandise->name,
-            'price' => $merchandise->price,
+            'price_in_cents' => $merchandise->price_in_cents,
             'stock_quantity' => $merchandise->stock_quantity
         ]);
 
         $this->assertDatabaseMissing('merchandises', [
             'name' => data_get($infosToUpdate, 'name'),
-            'price' => data_get($infosToUpdate, 'price'),
+            'price_in_cents' => data_get($infosToUpdate, 'price_in_cents'),
             'stock_quantity' => data_get($infosToUpdate, 'stock_quantity'),
         ]);
 
@@ -203,7 +203,7 @@ class MerchandiseTest extends TestCase
         $this->postJson(route('merchandise-update'), [
             'public_id' => $merchandise->public_id,
             'name' => data_get($infosToUpdate, 'name'),
-            'price' => data_get($infosToUpdate, 'price'),
+            'price_in_cents' => data_get($infosToUpdate, 'price_in_cents'),
             'stock_quantity' => data_get($infosToUpdate, 'stock_quantity'),
         ])->assertOk()
             ->assertJsonStructure([
@@ -211,24 +211,24 @@ class MerchandiseTest extends TestCase
                 'data' => [
                     'public_id',
                     'name',
-                    'price',
+                    'price_in_cents',
                     'stock_quantity'
                 ],
             ])->assertJsonFragment([
                     'name' => data_get($infosToUpdate, 'name'),
-                    'price' => data_get($infosToUpdate, 'price'),
+                    'price_in_cents' => data_get($infosToUpdate, 'price_in_cents'),
                     'stock_quantity' => data_get($infosToUpdate, 'stock_quantity')
                 ]);
 
         $this->assertDatabaseMissing('merchandises', [
             'name' => $merchandise->name,
-            'price' => $merchandise->price,
+            'price_in_cents' => $merchandise->price_in_cents,
             'stock_quantity' => $merchandise->stock_quantity
         ]);
 
         $this->assertDatabaseHas('merchandises', [
             'name' => data_get($infosToUpdate, 'name'),
-            'price' => data_get($infosToUpdate, 'price'),
+            'price_in_cents' => data_get($infosToUpdate, 'price_in_cents'),
             'stock_quantity' => data_get($infosToUpdate, 'stock_quantity')
         ]);
 
@@ -244,7 +244,7 @@ class MerchandiseTest extends TestCase
         $this->assertDatabaseHas('merchandises', [
             'public_id' => $merchandise->public_id,
             'name' => $merchandise->name,
-            'price' => $merchandise->price,
+            'price_in_cents' => $merchandise->price_in_cents,
             'stock_quantity' => $merchandise->stock_quantity
         ]);
 
@@ -257,7 +257,7 @@ class MerchandiseTest extends TestCase
         $this->assertDatabaseMissing('merchandises', [
             'public_id' => $merchandise->public_id,
             'name' => $merchandise->name,
-            'price' => $merchandise->price,
+            'price_in_cents' => $merchandise->price_in_cents,
             'stock_quantity' => $merchandise->stock_quantity
         ]);
     }

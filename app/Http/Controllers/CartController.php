@@ -43,7 +43,7 @@ class CartController extends Controller
             'data' => [
                 'public_id' => data_get($infos, 'merchandise.public_id'),
                 'name' => data_get($infos, 'merchandise.name'),
-                'price' => data_get($infos, 'merchandise.price'),
+                'price_in_cents' => data_get($infos, 'merchandise.price_in_cents'),
                 'quantity_added_to_cart' => data_get($infos, 'preparedMerchandise.quantity')
             ],
         ]);
@@ -58,7 +58,7 @@ class CartController extends Controller
             'data' => [
                 'public_id' => data_get($infos, 'merchandise.public_id'),
                 'name' => data_get($infos, 'merchandise.name'),
-                'price' => data_get($infos, 'merchandise.price'),
+                'price_in_cents' => data_get($infos, 'merchandise.price_in_cents'),
                 'quantity_remaining_in_cart' => data_get($infos, 'remaining_quantity')
             ],
 

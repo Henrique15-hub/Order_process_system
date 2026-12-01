@@ -25,7 +25,7 @@ class MerchandiseController extends Controller
             'data' => [
                 'public_id' => $merchandise->public_id,
                 'name' => $merchandise->name,
-                'price' => $merchandise->price,
+                'price_in_cents' => $merchandise->price_in_cents,
                 'stock_quantity' => $merchandise->stock_quantity,
             ],
         ], 201);

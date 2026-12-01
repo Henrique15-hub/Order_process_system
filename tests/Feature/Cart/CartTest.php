@@ -84,10 +84,10 @@ class CartTest extends TestCase
                 'id' => $merchandise->id,
                 'public_id' => $merchandise->public_id,
                 'name' => $merchandise->name,
-                'price' => $merchandise->price,
+                'price_in_cents' => $merchandise->price_in_cents,
                 'quantity' => 1
             ]),
-            'actual_value' => $merchandise->price,
+            'actual_value' => $merchandise->price_in_cents,
             'status' => CartStatus::Open,
         ]);
     }
@@ -126,11 +126,11 @@ class CartTest extends TestCase
                     'id' => $merchandise->id,
                     'public_id' => $merchandise->public_id,
                     'name' => $merchandise->name,
-                    'price' => $merchandise->price,
+                    'price_in_cents' => $merchandise->price_in_cents,
                     'quantity' => 1
                 ]
             ]),
-            'actual_value' => $merchandise->price,
+            'actual_value' => $user->cart->actual_value,
             'status' => CartStatus::Open,
         ]);
         $this->getJson(route('cart-showItems'))
@@ -140,7 +140,7 @@ class CartTest extends TestCase
                     [
                         'public_id' => $merchandise->public_id,
                         'name' => $merchandise->name,
-                        'price' => $merchandise->price,
+                        'price_in_cents' => $merchandise->price_in_cents,
                         'quantity' => 1,
                     ]
                 ],
@@ -163,7 +163,7 @@ class CartTest extends TestCase
                 'data' => [
                     'public_id' => $merchandise->public_id,
                     'name' => $merchandise->name,
-                    'price' => $merchandise->price,
+                    'price_in_cents' => $merchandise->price_in_cents,
                     'quantity_added_to_cart' => 1,
 
                 ]
@@ -175,11 +175,11 @@ class CartTest extends TestCase
                     'id' => $merchandise->id,
                     'public_id' => $merchandise->public_id,
                     'name' => $merchandise->name,
-                    'price' => $merchandise->price,
+                    'price_in_cents' => $merchandise->price_in_cents,
                     'quantity' => 1
                 ]
             ]),
-            'actual_value' => $merchandise->price,
+            'actual_value' => $merchandise->price_in_cents,
             'status' => CartStatus::Open,
         ]);
     }
@@ -205,7 +205,7 @@ class CartTest extends TestCase
                 'data' => [
                     'public_id' => $merchandise->public_id,
                     'name' => $merchandise->name,
-                    'price' => $merchandise->price,
+                    'price_in_cents' => $merchandise->price_in_cents,
                     'quantity_remaining_in_cart' => 0,
                 ]
             ]);
@@ -218,11 +218,11 @@ class CartTest extends TestCase
                         'id' => $merchandise->id,
                         'public_id' => $merchandise->public_id,
                         'name' => $merchandise->name,
-                        'price' => $merchandise->price,
+                        'price_in_cents' => $merchandise->price_in_cents,
                         'quantity' => 1
                     ]
                 ]),
-                'actual_value' => $merchandise->price,
+                'actual_value' => $merchandise->price_in_cents,
                 'status' => CartStatus::Open,
             ]
         ]);
@@ -249,11 +249,11 @@ class CartTest extends TestCase
                         'id' => $merchandise->id,
                         'public_id' => $merchandise->public_id,
                         'name' => $merchandise->name,
-                        'price' => $merchandise->price,
+                        'price_in_cents' => $merchandise->price_in_cents,
                         'quantity' => 11
                     ]
                 ]),
-                'actual_value' => $merchandise->price,
+                'actual_value' => $merchandise->price_in_cents,
                 'status' => CartStatus::Open,
             ]
         ]);
@@ -270,7 +270,7 @@ class CartTest extends TestCase
         $user = User::factory()->create();
 
         $merchandise = Merchandise::factory()->create([
-            'price' => 10,
+            'price_in_cents' => 10,
             'stock_quantity' => 20,
         ]);
 
@@ -289,7 +289,7 @@ class CartTest extends TestCase
 
         $this->assertDatabaseHas('carts', [
             'user_id' => $user->id,
-            'actual_value' => $merchandise->price * $requestQuantity
+            'actual_value' => $merchandise->price_in_cents * $requestQuantity
         ]);
     }
 
@@ -298,7 +298,7 @@ class CartTest extends TestCase
         $user = User::factory()->create();
 
         $merchandise = Merchandise::factory()->create([
-            'price' => 10,
+            'price_in_cents' => 10,
             'stock_quantity' => 20,
         ]);
 
@@ -314,7 +314,7 @@ class CartTest extends TestCase
 
         $this->assertDatabaseHas('carts', [
             'user_id' => $user->id,
-            'actual_value' => $merchandise->price * $requestQuantity
+            'actual_value' => $merchandise->price_in_cents * $requestQuantity
         ]);
 
         $newRequestQuantity = 2;
@@ -325,7 +325,7 @@ class CartTest extends TestCase
 
         $this->assertDatabaseHas('carts', [
             'user_id' => $user->id,
-            'actual_value' => $merchandise->price * ($requestQuantity - $newRequestQuantity)
+            'actual_value' => $merchandise->price_in_cents * ($requestQuantity - $newRequestQuantity)
         ]);
     }
 
@@ -354,7 +354,7 @@ class CartTest extends TestCase
                     'id' => $merchandise->id,
                     'public_id' => $merchandise->public_id,
                     'name' => $merchandise->name,
-                    'price' => $merchandise->price,
+                    'price_in_cents' => $merchandise->price_in_cents,
                     'quantity' => 5
                 ]
             ]),

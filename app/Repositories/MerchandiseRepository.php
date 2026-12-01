@@ -14,7 +14,7 @@ class MerchandiseRepository
     public function findByNameAndPrice($name, $price)
     {
         return Merchandise::where('name', $name)
-            ->where('price', $price)
+            ->where('price_in_cents', $price)
             ->first();
     }
 
@@ -35,7 +35,7 @@ class MerchandiseRepository
             "id",
             "public_id",
             "name",
-            "price",
+            "price_in_cents",
             "stock_quantity"
         ])->where("public_id", $publicId)->first();
     }

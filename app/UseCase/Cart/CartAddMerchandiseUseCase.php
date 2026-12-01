@@ -39,7 +39,7 @@ class CartAddMerchandiseUseCase
             $this->cartService->addNewMerchandiseToCart($cart, $preparedMerchandise);
         }
 
-        $this->cartService->sumTheActualValue($cart, data_get($merchandise, "price"), data_get($request, "quantity"));
+        $this->cartService->sumTheActualValue($cart, data_get($merchandise, "price_in_cents"), data_get($request, "quantity"));
 
         return [
             "merchandise" => $merchandise,

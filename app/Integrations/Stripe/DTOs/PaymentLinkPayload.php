@@ -22,7 +22,7 @@ class PaymentLinkPayload
                     'product_data' => [
                         'name' => data_get($item, "name"),
                     ],
-                    'unit_amount' => data_get($item, "price"),
+                    'unit_amount' => data_get($item, "price_in_cents"),
                 ],
                 'quantity' => data_get($item, "quantity")
             ];

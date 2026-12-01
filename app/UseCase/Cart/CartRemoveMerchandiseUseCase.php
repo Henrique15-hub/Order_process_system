@@ -38,7 +38,7 @@ class CartRemoveMerchandiseUseCase
             $this->cartService->decreaseQuantityToCart($cart, $request);
         }
 
-        $this->cartService->subTheActualValue($cart, data_get($merchandise, "price"), data_get($request, "quantity"));
+        $this->cartService->subTheActualValue($cart, data_get($merchandise, "price_in_cents"), data_get($request, "quantity"));
 
         return [
             "merchandise" => $merchandise,

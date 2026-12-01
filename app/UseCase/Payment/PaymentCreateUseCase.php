@@ -21,7 +21,7 @@ class PaymentCreateUsecase
             $merchandise = $this->merchandiseService->getMerchandise(data_get($item, 'public_id'));
 
             if (data_get($item, 'quantity') > $merchandise->stock_quantity) {
-                throw new QuantityTooHighException("The {}");
+                throw new QuantityTooHighException("The quantity in order is more than the system have in stock");
             }
         }
 
